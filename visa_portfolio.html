@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Visa Processing Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0a1628;
+    --navy2: #112240;
+    --gold: #c9a84c;
+    --gold-light: #e4c97e;
+    --cream: #f5f0e8;
+    --white: #ffffff;
+    --muted: #8892a4;
+    --card-bg: #162032;
+    --border: rgba(201,168,76,0.2);
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--navy);
+    color: var(--cream);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top:0; left:0; right:0; z-index:100;
+    background: rgba(10,22,40,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    display: flex; align-items:center; justify-content:space-between;
+    padding: 0 6vw; height: 64px;
+  }
+  .logo { font-family:'Playfair Display',serif; font-size:1.2rem; color:var(--gold); letter-spacing:.04em; }
+  .nav-links { display:flex; gap:2rem; list-style:none; }
+  .nav-links a { color:var(--muted); text-decoration:none; font-size:.875rem; font-weight:400; transition:color .2s; }
+  .nav-links a:hover { color:var(--gold); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex; align-items:center;
+    padding: 100px 6vw 60px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content:'';
+    position:absolute; inset:0;
+    background: radial-gradient(ellipse 60% 60% at 80% 50%, rgba(201,168,76,0.08), transparent 70%);
+    pointer-events:none;
+  }
+  .hero-grid {
+    display:grid; grid-template-columns:1fr auto;
+    align-items:center; gap:4rem; max-width:1100px; margin:0 auto; width:100%;
+  }
+  .hero-tag {
+    display:inline-block;
+    border:1px solid var(--gold);
+    color:var(--gold); font-size:.75rem; letter-spacing:.12em;
+    text-transform:uppercase; padding:.3rem .9rem; border-radius:2rem;
+    margin-bottom:1.5rem;
+  }
+  .hero h1 {
+    font-family:'Playfair Display',serif;
+    font-size: clamp(2.4rem,5vw,4rem);
+    font-weight:700; line-height:1.15;
+    color: var(--white);
+    margin-bottom:.5rem;
+  }
+  .hero h1 span { color:var(--gold); }
+  .hero-sub {
+    font-size:1.05rem; color:var(--muted); margin-bottom:2rem; max-width:480px;
+  }
+  .hero-btns { display:flex; gap:1rem; flex-wrap:wrap; }
+  .btn-primary {
+    background: var(--gold); color: var(--navy);
+    padding: .75rem 1.75rem; border-radius: .35rem;
+    font-weight:500; font-size:.9rem; text-decoration:none;
+    transition: background .2s, transform .15s;
+    display:inline-block;
+  }
+  .btn-primary:hover { background:var(--gold-light); transform:translateY(-2px); }
+  .btn-outline {
+    border:1px solid var(--gold); color:var(--gold);
+    padding: .75rem 1.75rem; border-radius: .35rem;
+    font-weight:500; font-size:.9rem; text-decoration:none;
+    transition: background .2s;
+    display:inline-block;
+  }
+  .btn-outline:hover { background:rgba(201,168,76,.1); }
+
+  .photo-wrap {
+    width:220px; height:220px; border-radius:50%;
+    border:3px solid var(--gold);
+    overflow:hidden; flex-shrink:0;
+    background: var(--card-bg);
+    display:flex; align-items:center; justify-content:center;
+  }
+  .photo-placeholder {
+    font-size:5rem; line-height:1; color:var(--gold); opacity:.4;
+  }
+  .photo-wrap img { width:100%; height:100%; object-fit:cover; }
+
+  /* ── SECTION COMMON ── */
+  section { padding: 90px 6vw; }
+  .section-inner { max-width:1100px; margin:0 auto; }
+  .section-label {
+    font-size:.7rem; letter-spacing:.15em; text-transform:uppercase;
+    color:var(--gold); margin-bottom:.5rem;
+  }
+  .section-title {
+    font-family:'Playfair Display',serif;
+    font-size:clamp(1.7rem,3.5vw,2.5rem); font-weight:600;
+    color:var(--white); margin-bottom:3rem;
+  }
+  .divider { width:48px; height:2px; background:var(--gold); margin:.75rem 0 2.5rem; }
+
+  /* ── STATS ── */
+  .stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:1.5rem; margin-bottom:4rem; }
+  .stat-card {
+    background:var(--card-bg); border:1px solid var(--border);
+    border-radius:.75rem; padding:1.5rem; text-align:center;
+    transition:border-color .2s;
+  }
+  .stat-card:hover { border-color:var(--gold); }
+  .stat-num { font-family:'Playfair Display',serif; font-size:2rem; color:var(--gold); font-weight:700; }
+  .stat-label { font-size:.8rem; color:var(--muted); margin-top:.25rem; }
+
+  /* ── COUNTRIES ── */
+  .countries-grid { display:flex; flex-wrap:wrap; gap:.75rem; }
+  .country-badge {
+    background:var(--card-bg); border:1px solid var(--border);
+    border-radius:2rem; padding:.5rem 1.1rem;
+    font-size:.875rem; display:flex; align-items:center; gap:.5rem;
+    transition:border-color .2s, background .2s;
+    cursor:default;
+  }
+  .country-badge:hover { border-color:var(--gold); background:rgba(201,168,76,.07); }
+  .country-badge .flag { font-size:1.1rem; }
+
+  /* ── CASE STUDIES ── */
+  .cases-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:1.5rem; }
+  .case-card {
+    background:var(--card-bg); border:1px solid var(--border);
+    border-radius:.75rem; padding:1.75rem;
+    transition:border-color .2s, transform .2s;
+  }
+  .case-card:hover { border-color:var(--gold); transform:translateY(-4px); }
+  .case-tag {
+    font-size:.7rem; letter-spacing:.1em; text-transform:uppercase;
+    background:rgba(201,168,76,.12); color:var(--gold);
+    padding:.25rem .7rem; border-radius:2rem; display:inline-block; margin-bottom:1rem;
+  }
+  .case-title { font-size:1.05rem; font-weight:500; color:var(--white); margin-bottom:.6rem; }
+  .case-desc { font-size:.875rem; color:var(--muted); line-height:1.6; margin-bottom:1rem; }
+  .case-docs { display:flex; flex-wrap:wrap; gap:.4rem; }
+  .doc-chip {
+    font-size:.72rem; background:rgba(255,255,255,.05);
+    border:1px solid rgba(255,255,255,.1);
+    padding:.2rem .6rem; border-radius:.2rem; color:var(--muted);
+  }
+
+  /* ── CHECKLIST ── */
+  .checklist-tabs { display:flex; gap:.5rem; flex-wrap:wrap; margin-bottom:2rem; }
+  .tab-btn {
+    background:var(--card-bg); border:1px solid var(--border);
+    color:var(--muted); padding:.5rem 1.2rem; border-radius:2rem;
+    font-size:.85rem; cursor:pointer; transition:all .2s; font-family:inherit;
+  }
+  .tab-btn.active { background:var(--gold); color:var(--navy); border-color:var(--gold); font-weight:500; }
+  .checklist-panel { display:none; }
+  .checklist-panel.active { display:block; }
+  .checklist-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:1.5rem; }
+  .checklist-col h4 { color:var(--gold); font-size:.85rem; margin-bottom:.75rem; font-weight:500; text-transform:uppercase; letter-spacing:.06em; }
+  .checklist-col ul { list-style:none; }
+  .checklist-col li {
+    font-size:.875rem; color:var(--muted); padding:.35rem 0;
+    display:flex; align-items:flex-start; gap:.6rem;
+    border-bottom:1px solid rgba(255,255,255,.04);
+  }
+  .checklist-col li::before { content:'✓'; color:var(--gold); flex-shrink:0; margin-top:.05rem; }
+
+  /* ── PROCESS ── */
+  .process-steps { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:1.5rem; counter-reset:step; }
+  .process-step {
+    background:var(--card-bg); border:1px solid var(--border);
+    border-radius:.75rem; padding:1.5rem;
+    position:relative; counter-increment:step;
+  }
+  .process-step::before {
+    content:counter(step,'0'counter(step));
+    font-family:'Playfair Display',serif; font-size:2.5rem;
+    color:rgba(201,168,76,.15); font-weight:700;
+    position:absolute; top:.75rem; right:1rem; line-height:1;
+  }
+  .step-title { font-weight:500; color:var(--white); margin-bottom:.5rem; }
+  .step-desc { font-size:.85rem; color:var(--muted); }
+
+  /* ── CERTS ── */
+  .certs-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:1.5rem; }
+  .cert-card {
+    background:var(--card-bg); border:1px solid var(--border);
+    border-radius:.75rem; padding:1.5rem;
+    display:flex; align-items:center; gap:1rem;
+    transition:border-color .2s;
+  }
+  .cert-card:hover { border-color:var(--gold); }
+  .cert-icon { font-size:2rem; flex-shrink:0; }
+  .cert-name { font-weight:500; color:var(--white); font-size:.95rem; }
+  .cert-issuer { font-size:.8rem; color:var(--muted); }
+
+  /* ── CONTACT ── */
+  .contact-wrap {
+    background:var(--card-bg); border:1px solid var(--border);
+    border-radius:1rem; padding:2.5rem;
+    display:grid; grid-template-columns:1fr auto; gap:2rem; align-items:center;
+  }
+  .contact-info { display:flex; flex-direction:column; gap:1rem; }
+  .contact-item { display:flex; align-items:center; gap:.75rem; }
+  .contact-item .icon { font-size:1.2rem; }
+  .contact-item a { color:var(--cream); text-decoration:none; transition:color .2s; }
+  .contact-item a:hover { color:var(--gold); }
+  .contact-cta { text-align:center; }
+  .contact-cta p { font-size:.85rem; color:var(--muted); margin-top:.75rem; }
+
+  /* ── FOOTER ── */
+  footer {
+    border-top:1px solid var(--border);
+    padding:2rem 6vw; text-align:center;
+    font-size:.8rem; color:var(--muted);
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp { from { opacity:0; transform:translateY(24px); } to { opacity:1; transform:translateY(0); } }
+  .hero-content > * { animation: fadeUp .7s ease both; }
+  .hero-content > *:nth-child(1) { animation-delay:.1s; }
+  .hero-content > *:nth-child(2) { animation-delay:.2s; }
+  .hero-content > *:nth-child(3) { animation-delay:.3s; }
+  .hero-content > *:nth-child(4) { animation-delay:.4s; }
+  .hero-content > *:nth-child(5) { animation-delay:.5s; }
+
+  @media(max-width:700px) {
+    .hero-grid { grid-template-columns:1fr; }
+    .photo-wrap { width:160px; height:160px; margin:0 auto; }
+    .contact-wrap { grid-template-columns:1fr; }
+    .nav-links { display:none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">Visa Pro BD</div>
+  <ul class="nav-links">
+    <li><a href="#about">পরিচিতি</a></li>
+    <li><a href="#countries">দেশসমূহ</a></li>
+    <li><a href="#cases">কেস স্টাডি</a></li>
+    <li><a href="#checklist">চেকলিস্ট</a></li>
+    <li><a href="#contact">যোগাযোগ</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="about">
+  <div class="hero-grid">
+    <div class="hero-content">
+      <span class="hero-tag">Visa Processing Specialist · Bangladesh</span>
+      <h1>আপনার <span>ভিসার</span> পথ সহজ করি</h1>
+      <p class="hero-sub">
+        আমি একজন দক্ষ ভিসা প্রসেসিং বিশেষজ্ঞ। মধ্যপ্রাচ্য, এশিয়া ও ইউরোপের ভিসা প্রক্রিয়াকরণে অভিজ্ঞ এবং সঠিক ডকুমেন্টেশনে নিশ্চিত সহায়তা প্রদান করি।
+      </p>
+      <div class="hero-btns">
+        <a href="#contact" class="btn-primary">যোগাযোগ করুন</a>
+        <a href="#cases" class="btn-outline">কেস স্টাডি দেখুন</a>
+      </div>
+    </div>
+    <div class="photo-wrap">
+      <!-- আপনার ছবি এখানে: <img src="your-photo.jpg" alt="Your Name"> -->
+      <div class="photo-placeholder">👤</div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section style="padding:0 6vw 80px;">
+  <div class="section-inner">
+    <div class="stats">
+      <div class="stat-card">
+        <div class="stat-num">১০+</div>
+        <div class="stat-label">দেশের ভিসা জ্ঞান</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">৫০+</div>
+        <div class="stat-label">প্র্যাকটিস কেস</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">৯৮%</div>
+        <div class="stat-label">সঠিক ডকুমেন্টেশন</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">৩</div>
+        <div class="stat-label">বিশেষজ্ঞ ক্যাটাগরি</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COUNTRIES -->
+<section id="countries" style="padding:0 6vw 90px;">
+  <div class="section-inner">
+    <p class="section-label">দক্ষতার পরিসর</p>
+    <h2 class="section-title">কোন কোন দেশের ভিসা প্রসেস করি</h2>
+    <div class="divider"></div>
+    <div class="countries-grid">
+      <div class="country-badge"><span class="flag">🇸🇦</span> Saudi Arabia (Umrah, Work, Visit)</div>
+      <div class="country-badge"><span class="flag">🇦🇪</span> UAE / Dubai</div>
+      <div class="country-badge"><span class="flag">🇲🇾</span> Malaysia</div>
+      <div class="country-badge"><span class="flag">🇸🇬</span> Singapore</div>
+      <div class="country-badge"><span class="flag">🇹🇷</span> Turkey</div>
+      <div class="country-badge"><span class="flag">🇹🇭</span> Thailand</div>
+      <div class="country-badge"><span class="flag">🇮🇳</span> India</div>
+      <div class="country-badge"><span class="flag">🇶🇦</span> Qatar</div>
+      <div class="country-badge"><span class="flag">🇴🇲</span> Oman</div>
+      <div class="country-badge"><span class="flag">🇧🇭</span> Bahrain</div>
+      <div class="country-badge"><span class="flag">🇪🇺</span> Schengen (Basic)</div>
+      <div class="country-badge"><span class="flag">🇬🇧</span> UK (Basic)</div>
+    </div>
+  </div>
+</section>
+
+<!-- CASE STUDIES -->
+<section id="cases">
+  <div class="section-inner">
+    <p class="section-label">বাস্তব অভিজ্ঞতা</p>
+    <h2 class="section-title">কেস স্টাডি</h2>
+    <div class="divider"></div>
+    <div class="cases-grid">
+
+      <div class="case-card">
+        <span class="case-tag">Saudi Arabia · Work Visa</span>
+        <div class="case-title">শ্রমিক ভিসা প্রসেসিং</div>
+        <div class="case-desc">একজন প্রার্থীর Saudi Arabia কর্মসংস্থান ভিসার সম্পূর্ণ ফাইল প্রস্তুত ও দূতাবাসে জমা দেওয়ার প্রক্রিয়া। BMET ক্লিয়ারেন্স সহ।</div>
+        <div class="case-docs">
+          <span class="doc-chip">Passport</span>
+          <span class="doc-chip">Medical Report</span>
+          <span class="doc-chip">BMET Clearance</span>
+          <span class="doc-chip">Iqama</span>
+          <span class="doc-chip">Visa Copy</span>
+        </div>
+      </div>
+
+      <div class="case-card">
+        <span class="case-tag">UAE · Visit Visa</span>
+        <div class="case-title">পারিবারিক ভিজিট ভিসা</div>
+        <div class="case-desc">পরিবারের ৩ সদস্যের দুবাই ভিজিট ভিসার আবেদন। ব্যাংক স্টেটমেন্ট, হোটেল বুকিং ও ফ্লাইট রিজার্ভেশনসহ সম্পূর্ণ ফাইল।</div>
+        <div class="case-docs">
+          <span class="doc-chip">Passport</span>
+          <span class="doc-chip">Bank Statement</span>
+          <span class="doc-chip">Hotel Booking</span>
+          <span class="doc-chip">Flight Itinerary</span>
+          <span class="doc-chip">Photo</span>
+        </div>
+      </div>
+
+      <div class="case-card">
+        <span class="case-tag">Saudi Arabia · Umrah</span>
+        <div class="case-title">ওমরাহ ভিসা গ্রুপ ফাইল</div>
+        <div class="case-desc">১৫ জনের ওমরাহ গ্রুপ ভিসার প্রসেসিং। মাহরাম ডকুমেন্ট, মোয়াল্লেম রেজিস্ট্রেশন ও Nusuk প্ল্যাটফর্ম সংক্রান্ত সম্পূর্ণ কাজ।</div>
+        <div class="case-docs">
+          <span class="doc-chip">Nusuk Registration</span>
+          <span class="doc-chip">Mahram Proof</span>
+          <span class="doc-chip">Moallem Contract</span>
+          <span class="doc-chip">NID</span>
+        </div>
+      </div>
+
+      <div class="case-card">
+        <span class="case-tag">Malaysia · Work Permit</span>
+        <div class="case-title">মালয়েশিয়া ওয়ার্ক পারমিট</div>
+        <div class="case-desc">ম্যানুফ্যাকচারিং সেক্টরে ওয়ার্ক পারমিট আবেদন। FOMEMA মেডিক্যাল ও PLKS পারমিটের সম্পূর্ণ ডকুমেন্টেশন।</div>
+        <div class="case-docs">
+          <span class="doc-chip">FOMEMA Medical</span>
+          <span class="doc-chip">Work Permit</span>
+          <span class="doc-chip">PLKS</span>
+          <span class="doc-chip">Employer Letter</span>
+        </div>
+      </div>
+
+      <div class="case-card">
+        <span class="case-tag">Schengen · Tourist</span>
+        <div class="case-title">শেনজেন ট্যুরিস্ট ভিসা</div>
+        <div class="case-desc">ইউরোপ ট্যুরিস্ট ভিসার জন্য কভার লেটার, ব্যাংক স্টেটমেন্ট, ট্রাভেল ইন্স্যুরেন্স ও ইটিনারেরি প্রস্তুত।</div>
+        <div class="case-docs">
+          <span class="doc-chip">Cover Letter</span>
+          <span class="doc-chip">Travel Insurance</span>
+          <span class="doc-chip">Itinerary</span>
+          <span class="doc-chip">Bank Statement</span>
+          <span class="doc-chip">NOC</span>
+        </div>
+      </div>
+
+      <div class="case-card">
+        <span class="case-tag">Qatar · Work Visa</span>
+        <div class="case-title">কাতার কর্মসংস্থান ভিসা</div>
+        <div class="case-desc">ফিফা বিশ্বকাপ পরবর্তী নির্মাণ সেক্টরে কাতার ভিসার সম্পূর্ণ ফাইল। QVC সিস্টেমে অ্যাপ্লিকেশন প্রক্রিয়া।</div>
+        <div class="case-docs">
+          <span class="doc-chip">QVC Application</span>
+          <span class="doc-chip">Medical</span>
+          <span class="doc-chip">Police Clearance</span>
+          <span class="doc-chip">Skill Certificate</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CHECKLIST -->
+<section id="checklist">
+  <div class="section-inner">
+    <p class="section-label">রেফারেন্স গাইড</p>
+    <h2 class="section-title">ডকুমেন্ট চেকলিস্ট</h2>
+    <div class="divider"></div>
+    <div class="checklist-tabs">
+      <button class="tab-btn active" onclick="showTab('saudi')">🇸🇦 Saudi Work</button>
+      <button class="tab-btn" onclick="showTab('uae')">🇦🇪 UAE Visit</button>
+      <button class="tab-btn" onclick="showTab('schengen')">🇪🇺 Schengen</button>
+      <button class="tab-btn" onclick="showTab('umrah')">🕋 Umrah</button>
+    </div>
+
+    <div id="saudi" class="checklist-panel active">
+      <div class="checklist-grid">
+        <div class="checklist-col">
+          <h4>ব্যক্তিগত ডকুমেন্ট</h4>
+          <ul>
+            <li>বৈধ পাসপোর্ট (৬ মাস মেয়াদ)</li>
+            <li>NID / জাতীয় পরিচয়পত্র</li>
+            <li>পাসপোর্ট সাইজ ছবি (সাদা ব্যাকগ্রাউন্ড)</li>
+            <li>জন্ম নিবন্ধন সনদ</li>
+            <li>পুলিশ ক্লিয়ারেন্স সার্টিফিকেট</li>
+          </ul>
+        </div>
+        <div class="checklist-col">
+          <h4>স্বাস্থ্য ও দক্ষতা</h4>
+          <ul>
+            <li>মেডিকেল ফিটনেস সার্টিফিকেট</li>
+            <li>GAMCA মেডিকেল রিপোর্ট</li>
+            <li>BMET রেজিস্ট্রেশন কার্ড</li>
+            <li>স্মার্ট কার্ড (TTC থেকে)</li>
+            <li>কোভিড ভ্যাকসিন সার্টিফিকেট</li>
+          </ul>
+        </div>
+        <div class="checklist-col">
+          <h4>নিয়োগকর্তার ডকুমেন্ট</h4>
+          <ul>
+            <li>ভিসা কপি (মূল)</li>
+            <li>Iqama কপি</li>
+            <li>নিয়োগপত্র / অফার লেটার</li>
+            <li>Mofa Attestation</li>
+            <li>এজেন্সির ডিমান্ড লেটার</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div id="uae" class="checklist-panel">
+      <div class="checklist-grid">
+        <div class="checklist-col">
+          <h4>আবশ্যক ডকুমেন্ট</h4>
+          <ul>
+            <li>পাসপোর্ট (৬ মাস মেয়াদ)</li>
+            <li>পাসপোর্ট সাইজ ছবি</li>
+            <li>ব্যাংক স্টেটমেন্ট (৩ মাস)</li>
+            <li>হোটেল বুকিং কনফার্মেশন</li>
+            <li>রিটার্ন ফ্লাইট ইটিনারেরি</li>
+          </ul>
+        </div>
+        <div class="checklist-col">
+          <h4>সহায়ক ডকুমেন্ট</h4>
+          <ul>
+            <li>চাকরির সনদপত্র / NOC</li>
+            <li>ট্রাভেল ইন্স্যুরেন্স</li>
+            <li>ইনভিটেশন লেটার (যদি থাকে)</li>
+            <li>বিবাহ সনদ (পারিবারিক হলে)</li>
+            <li>ভিসা ফি পেমেন্ট রসিদ</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div id="schengen" class="checklist-panel">
+      <div class="checklist-grid">
+        <div class="checklist-col">
+          <h4>মূল ডকুমেন্ট</h4>
+          <ul>
+            <li>পাসপোর্ট + পূর্বের পাসপোর্ট</li>
+            <li>ভিসা আবেদন ফর্ম (সই সহ)</li>
+            <li>পাসপোর্ট ছবি (Biometric)</li>
+            <li>ট্রাভেল ইন্স্যুরেন্স (৩০,০০০ EUR)</li>
+            <li>ব্যাংক স্টেটমেন্ট (৩-৬ মাস)</li>
+          </ul>
+        </div>
+        <div class="checklist-col">
+          <h4>ভ্রমণ পরিকল্পনা</h4>
+          <ul>
+            <li>বিস্তারিত ট্রাভেল ইটিনারেরি</li>
+            <li>হোটেল বুকিং (সব রাত)</li>
+            <li>ফ্লাইট রিজার্ভেশন</li>
+            <li>কভার লেটার (বাংলা/ইংরেজি)</li>
+            <li>NOC (চাকরিজীবীদের জন্য)</li>
+          </ul>
+        </div>
+        <div class="checklist-col">
+          <h4>আর্থিক প্রমাণ</h4>
+          <ul>
+            <li>ব্যাংক সলভেন্সি লেটার</li>
+            <li>আয়কর সনদ (TIN)</li>
+            <li>জমির দলিল / সম্পদের প্রমাণ</li>
+            <li>স্পনসর লেটার (যদি থাকে)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div id="umrah" class="checklist-panel">
+      <div class="checklist-grid">
+        <div class="checklist-col">
+          <h4>মূল ডকুমেন্ট</h4>
+          <ul>
+            <li>পাসপোর্ট (৬ মাস মেয়াদ)</li>
+            <li>NID কপি</li>
+            <li>পাসপোর্ট ছবি (সাদা ব্যাকগ্রাউন্ড)</li>
+            <li>Nusuk অ্যাকাউন্ট রেজিস্ট্রেশন</li>
+            <li>ভ্যাকসিন সার্টিফিকেট (Meningitis)</li>
+          </ul>
+        </div>
+        <div class="checklist-col">
+          <h4>মহিলাদের অতিরিক্ত</h4>
+          <ul>
+            <li>মাহরাম সম্পর্কের প্রমাণ</li>
+            <li>বিবাহ সনদ (স্বামীর সাথে হলে)</li>
+            <li>জন্ম সনদ (পিতার সাথে হলে)</li>
+            <li>গ্রুপ ভিসা আবেদন (মহিলা গ্রুপ)</li>
+          </ul>
+        </div>
+        <div class="checklist-col">
+          <h4>প্যাকেজ ডকুমেন্ট</h4>
+          <ul>
+            <li>Moallem কন্ট্র্যাক্ট</li>
+            <li>হোটেল বুকিং (মক্কা ও মদিনা)</li>
+            <li>ফ্লাইট টিকেট</li>
+            <li>ট্রাভেল ইন্স্যুরেন্স</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section style="background:rgba(255,255,255,.02); padding:90px 6vw;">
+  <div class="section-inner">
+    <p class="section-label">আমার কাজের পদ্ধতি</p>
+    <h2 class="section-title">ভিসা প্রসেসিংয়ের ধাপ</h2>
+    <div class="divider"></div>
+    <div class="process-steps">
+      <div class="process-step">
+        <div class="step-title">ক্লায়েন্ট অ্যাসেসমেন্ট</div>
+        <div class="step-desc">উদ্দেশ্য, গন্তব্য ও প্রয়োজনীয়তা বিশ্লেষণ করে সঠিক ভিসা ক্যাটাগরি নির্ধারণ।</div>
+      </div>
+      <div class="process-step">
+        <div class="step-title">ডকুমেন্ট চেকলিস্ট</div>
+        <div class="step-desc">দেশ ও ভিসা ধরন অনুযায়ী কাস্টম চেকলিস্ট তৈরি ও ক্লায়েন্টকে গাইড।</div>
+      </div>
+      <div class="process-step">
+        <div class="step-title">ফাইল প্রস্তুত</div>
+        <div class="step-desc">সকল ডকুমেন্ট যাচাই, অনুবাদ (প্রয়োজনে), ও পূর্ণাঙ্গ ফাইল তৈরি।</div>
+      </div>
+      <div class="process-step">
+        <div class="step-title">আবেদন ও ট্র্যাকিং</div>
+        <div class="step-desc">দূতাবাস বা অনলাইন পোর্টালে আবেদন এবং প্রতিটি ধাপে আপডেট।</div>
+      </div>
+      <div class="process-step">
+        <div class="step-title">ডেলিভারি</div>
+        <div class="step-desc">ভিসা প্রাপ্তির পর পাসপোর্ট হস্তান্তর ও পরবর্তী পরামর্শ।</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CERTS -->
+<section id="certs">
+  <div class="section-inner">
+    <p class="section-label">যোগ্যতা ও প্রশিক্ষণ</p>
+    <h2 class="section-title">সার্টিফিকেট ও ট্রেনিং</h2>
+    <div class="divider"></div>
+    <div class="certs-grid">
+      <div class="cert-card">
+        <div class="cert-icon">🎓</div>
+        <div>
+          <div class="cert-name">Visa Processing Training</div>
+          <div class="cert-issuer">ট্রেনিং ইন্সটিটিউটের নাম · ২০২৪</div>
+        </div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-icon">✈️</div>
+        <div>
+          <div class="cert-name">IATA Foundation</div>
+          <div class="cert-issuer">IATA · Online Course</div>
+        </div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-icon">💻</div>
+        <div>
+          <div class="cert-name">GDS Amadeus Basic</div>
+          <div class="cert-issuer">Amadeus · ২০২৪</div>
+        </div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-icon">🎓</div>
+        <div>
+          <div class="cert-name">স্নাতক ডিগ্রি</div>
+          <div class="cert-issuer">আপনার বিশ্ববিদ্যালয় · বিষয়</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-inner">
+    <p class="section-label">সরাসরি কথা বলুন</p>
+    <h2 class="section-title">যোগাযোগ করুন</h2>
+    <div class="divider"></div>
+    <div class="contact-wrap">
+      <div class="contact-info">
+        <div class="contact-item">
+          <span class="icon">📱</span>
+          <a href="tel:+8801XXXXXXXXX">+880 1X-XXXX-XXXX (WhatsApp)</a>
+        </div>
+        <div class="contact-item">
+          <span class="icon">📧</span>
+          <a href="mailto:yourname@gmail.com">yourname@gmail.com</a>
+        </div>
+        <div class="contact-item">
+          <span class="icon">🔗</span>
+          <a href="https://linkedin.com/in/yourprofile" target="_blank">LinkedIn Profile</a>
+        </div>
+        <div class="contact-item">
+          <span class="icon">📍</span>
+          <span style="color:var(--muted)">ঢাকা, বাংলাদেশ</span>
+        </div>
+      </div>
+      <div class="contact-cta">
+        <a href="https://wa.me/8801XXXXXXXXX" class="btn-primary" target="_blank">
+          WhatsApp করুন
+        </a>
+        <p>সাধারণত ১ ঘণ্টার মধ্যে রিপ্লাই</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© ২০২৫ · Visa Processing Portfolio · Bangladesh &nbsp;·&nbsp; সকল তথ্য আপনার পরিচয় অনুযায়ী আপডেট করুন</p>
+</footer>
+
+<script>
+function showTab(id) {
+  document.querySelectorAll('.checklist-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  event.target.classList.add('active');
+}
+</script>
+</body>
+</html>
